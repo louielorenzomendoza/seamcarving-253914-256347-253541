@@ -15,7 +15,8 @@ class SeamCarver(Picture):
         width = self.width()
         height = self.height()
 
-        if not (0 <= i < width and 0 <= j < height):
+        if (type(i) is not int or type(j) is not int
+                or not (0 <= i < width and 0 <= j < height)):
             raise IndexError
 
         # Neighbors wrap around the edges of the picture
